@@ -59,8 +59,6 @@ try:
     respuesta = requests.get(url_readings, params=params_readings)
     datos_crudos = respuesta.json()
     
-    print(json.dumps(datos_crudos[:4], indent=2, default=str))
-    
     if not isinstance(datos_crudos, list) or len(datos_crudos) == 0:
         print("Aviso: No se han recibido datos en el rango de fechas especificado.")
         exit()
@@ -82,9 +80,31 @@ try:
             hum = float(str(channels[1]).replace("%RH", "").strip()) if channels[1] is not None else 0.0
             co2 = float(str(channels[2]).replace("ppm", "").strip()) if len(channels) > 2 and channels[2] is not None else 0.0
 
-            filas_matriz.append([fecha_hora, temp, hum, co2])
+            filas_matriz.append([fecha_hora, item.get("sessionGUID"), temp, hum, co2])
 
-    matriz_df = pd.DataFrame(filas_matriz, columns=["FECHA_HORA", "TEMPERATURA", "HUMEDAD", "CO2"])
+    matriz_df = pd.DataFrame(filas_matriz, columns=["FECHA_HORA", "SESION", "TEMPERATURA", "HUMEDAD", "CO2"])
+
+    # --- Resumen de sesiones (para ver qué hay) ---
+    print("\nSesiones encontradas:")
+    print(matriz_df.groupby("SESION").agg(
+        lecturas=("TEMPERATURA", "size"),
+        desde=("FECHA_HORA", "min"),
+        hasta=("FECHA_HORA", "max"),
+        temp_media=("TEMPERATURA", "mean")
+    ))
+
+    # --- Nos quedamos con la sesión más reciente (la que tiene la última lectura) ---
+    sesion_buena = matriz_df.loc[matriz_df["FECHA_HORA"].idxmax(), "SESION"]
+    print(f"Usando sesión: {sesion_buena}\n")
+    matriz_df = matriz_df[matriz_df["SESION"] == sesion_buena]
+
+    # --- Filtro de errores del sensor (igual que en el script del Aula 0.1) ---
+    matriz_df = matriz_df[
+        (matriz_df["TEMPERATURA"] > 0) &
+        (matriz_df["HUMEDAD"] > 0) &
+        (matriz_df["CO2"] > 0)
+    ]
+
     matriz_df = matriz_df.sort_values("FECHA_HORA")
 
     fechas_list = matriz_df["FECHA_HORA"].dt.strftime("%d %b. %H:%M").tolist()
