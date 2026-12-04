@@ -58,7 +58,9 @@ try:
     
     respuesta = requests.get(url_readings, params=params_readings)
     datos_crudos = respuesta.json()
-
+    
+    print(json.dumps(datos_crudos[:4], indent=2, default=str))
+    
     if not isinstance(datos_crudos, list) or len(datos_crudos) == 0:
         print("Aviso: No se han recibido datos en el rango de fechas especificado.")
         exit()
