@@ -14,6 +14,31 @@ def a_fecha(texto):
     d = datetime.fromisoformat(texto.replace("Z", "+00:00"))
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
+def limpio(v):
+    if isinstance(v, dict):
+        return limpio(v.get("@value", v.get("value")))
+    if isinstance(v, list) and len(v) == 1:
+        return limpio(v[0])
+    return v
+
+def buscar_pares(x):
+    """Encuentra los pares (valor, fecha) sea cual sea el formato."""
+    if isinstance(x, list):
+        if len(x) == 2:
+            valor, fecha = limpio(x[0]), limpio(x[1])
+            if isinstance(valor, (int, float)) and isinstance(fecha, str):
+                yield valor, fecha
+                return
+        for i in x:
+            yield from buscar_pares(i)
+    elif isinstance(x, dict):
+        fecha = limpio(x.get("observedAt") or x.get("modifiedAt"))
+        if "value" in x and fecha:
+            yield limpio(x["value"]), fecha
+        else:
+            for v in x.values():
+                yield from buscar_pares(v)
+
 def pedir(partes, path, params):
     url = urlunsplit(partes._replace(path=path, query=urlencode(params, safe=":,/")))
     r = requests.get(url, headers=cabeceras, timeout=60)
@@ -25,12 +50,10 @@ def pedir(partes, path, params):
 p = urlsplit(os.environ["QINGPING_URL"].strip())
 q = dict(parse_qsl(p.query))
 
-# 1. Nombres reales de los atributos (petición del valor actual)
 actual = pedir(p, p.path.replace("/temporal/", "/"), {k: q[k] for k in ("id", "type") if k in q})
 atributos = sorted({k for e in actual for k in e if campo_de(k)})
 print("Atributos encontrados:", atributos)
 
-# 2. Histórico de esos atributos
 q["attrs"] = ",".join(atributos)
 q.setdefault("options", "temporalValues")
 if "timerel" in q:
@@ -50,16 +73,15 @@ for entidad in historico:
         campo = campo_de(clave)
         if not campo:
             continue
-        for d in attr if isinstance(attr, list) else [attr]:
-            pares = d["values"] if "values" in d else [(d.get("value"), d.get("observedAt") or d.get("modifiedAt"))]
-            for valor, fecha in pares:
-                if valor is None or not fecha:
-                    continue
-                if campo == "humedad" and valor <= 1:
-                    valor = round(valor * 100, 1)
-                fecha = a_fecha(fecha).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                filas.setdefault(fecha, {"fecha": fecha})[campo] = valor
-                recibidas[campo] = recibidas.get(campo, 0) + 1
+        print("Muestra de", campo, ":", str(attr)[:250])
+        for valor, fecha in buscar_pares(attr):
+            if not isinstance(valor, (int, float)):
+                continue
+            if campo == "humedad" and valor <= 1:
+                valor = round(valor * 100, 1)
+            fecha = a_fecha(fecha).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            filas.setdefault(fecha, {"fecha": fecha})[campo] = valor
+            recibidas[campo] = recibidas.get(campo, 0) + 1
 
 salida = sorted((x for x in filas.values() if a_fecha(x["fecha"]) >= limite), key=lambda x: x["fecha"])
 with open(ARCHIVO, "w", encoding="utf-8") as f:
