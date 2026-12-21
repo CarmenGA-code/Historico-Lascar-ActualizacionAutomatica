@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sensor Qingping</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f9; padding: 20px; }
+    button { margin: 0 8px 20px; padding: 8px 15px; border: 0; border-radius: 4px; background: white; color: #0066cc; font-weight: bold; cursor: pointer; }
+    button.active { background: #0066cc; color: white; }
+    .container { background: white; padding: 20px; border-radius: 8px; max-width: 1200px; margin: auto; height: 500px; }
+  </style>
+</head>
+<body>
+  <div>
+    <button data-c="temperatura">Temperatura</button>
+    <button data-c="humedad">Humedad</button>
+    <button data-c="co2">CO2</button>
+  </div>
+  <div class="container"><canvas id="grafica"></canvas></div>
+  <script>
+    const INFO = { temperatura: "Temperatura (ºC)", humedad: "Humedad (%)", co2: "CO2 (ppm)" };
+    let grafica;
+    fetch("datos.json", { cache: "no-store" }).then(r => r.json()).then(datos => {
+      function pintar(campo) {
+        if (grafica) grafica.destroy();
+        document.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.c === campo));
+        grafica = new Chart(document.getElementById("grafica"), {
+          type: "line",
+          data: {
+            labels: datos.map(d => new Date(d.fecha).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })),
+            datasets: [{ data: datos.map(d => d[campo]), borderColor: "crimson", borderWidth: 1.5, pointRadius: datos.length < 50 ? 3 : 0, spanGaps: true }]
+          },
+          options: {
+            maintainAspectRatio: false,
+            plugins: {
+              title: { display: true, text: "Evolución de " + INFO[campo] + " - Qingping" },
+              legend: { display: false },
+              zoom: { zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: "x" }, pan: { enabled: true, mode: "x" } }
+            }
+          }
+        });
+      }
+      document.querySelectorAll("button").forEach(b => b.onclick = () => pintar(b.dataset.c));
+      pintar("co2");
+    });
+  </script>
+</body>
+</html>
