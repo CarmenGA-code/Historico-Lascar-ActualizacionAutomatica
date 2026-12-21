@@ -47,20 +47,39 @@ def pedir(partes, path, params):
     datos = r.json()
     return datos if isinstance(datos, list) else [datos]
 
+def contar(res):
+    return sum(1 for e in res for k, v in e.items() if campo_de(k) for _ in buscar_pares(v))
+
 p = urlsplit(os.environ["QINGPING_URL"].strip())
 q = dict(parse_qsl(p.query))
 
+# Nombres reales de los atributos
 actual = pedir(p, p.path.replace("/temporal/", "/"), {k: q[k] for k in ("id", "type") if k in q})
 atributos = sorted({k for e in actual for k in e if campo_de(k)})
 print("Atributos encontrados:", atributos)
 
-q["attrs"] = ",".join(atributos)
 q.setdefault("options", "temporalValues")
 if "timerel" in q:
     q["timerel"] = "after"
     q["timeAt"] = limite.strftime("%Y-%m-%dT%H:%M:%SZ")
     q.pop("endTimeAt", None)
-historico = pedir(p, p.path, q)
+
+# Histórico, una medida cada vez
+historico = []
+for a in atributos:
+    q["attrs"] = a
+    res = pedir(p, p.path, q)
+    print(campo_de(a), "por observedAt:", contar(res), str(res)[:300])
+    if contar(res) < 2:
+        otra = {**q, "timeproperty": "modifiedAt", "timerel": "after",
+                "timeAt": limite.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        try:
+            res2 = pedir(p, p.path, otra)
+            print(campo_de(a), "por modifiedAt:", contar(res2), str(res2)[:300])
+            res += res2
+        except SystemExit as error:
+            print(campo_de(a), "modifiedAt no funciona:", error)
+    historico += res
 
 filas = {}
 if os.path.exists(ARCHIVO):
@@ -73,17 +92,19 @@ for entidad in historico:
         campo = campo_de(clave)
         if not campo:
             continue
-        print("Muestra de", campo, ":", str(attr)[:250])
         for valor, fecha in buscar_pares(attr):
             if not isinstance(valor, (int, float)):
                 continue
-            if campo == "humedad" and valor <= 1:
-                valor = round(valor * 100, 1)
             fecha = a_fecha(fecha).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             filas.setdefault(fecha, {"fecha": fecha})[campo] = valor
             recibidas[campo] = recibidas.get(campo, 0) + 1
 
-salida = sorted((x for x in filas.values() if a_fecha(x["fecha"]) >= limite), key=lambda x: x["fecha"])
+# La humedad llega entre 0 y 1: se pasa a porcentaje
+for fila in filas.values():
+    if "humedad" in fila and fila["humedad"] <= 1:
+        fila["humedad"] = round(fila["humedad"] * 100, 1)
+
+salida = sorted((x for x in filas.values() if a_fecha(x["fecha"]) >= limite), key=lambda x: a_fecha(x["fecha"]))
 with open(ARCHIVO, "w", encoding="utf-8") as f:
     json.dump(salida, f, indent=2)
 print("Recibidas:", recibidas, "Guardadas:", len(salida))
