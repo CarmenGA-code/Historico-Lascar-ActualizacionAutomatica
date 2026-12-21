@@ -1,0 +1,31 @@
+name: Actualizar Dragino
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Run python
+        env:
+          QINGPING_URL: ${{ secrets.QINGPING_URL }}
+          QINGPING_TOKEN: ${{ secrets.QINGPING_TOKEN }}
+        run: python dragino-despacho/script.py
+      - name: Guardar datos
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add dragino-despacho/datos.json
+          git diff --cached --quiet || git commit -m "Datos Dragino"
+          git push
