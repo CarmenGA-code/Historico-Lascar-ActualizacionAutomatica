@@ -9,7 +9,7 @@ resp = r.json()
 NOMBRES = {"temperatura": ["temperature"],
            "humedad": ["humidity", "relativehumidity"],
            "co2": ["co2"]}
-ARCHIVO = "qingping/datos.json"
+ARCHIVO = "58:2D:34:85:42:94/datos.json"
 
 filas = {}
 if os.path.exists(ARCHIVO):
