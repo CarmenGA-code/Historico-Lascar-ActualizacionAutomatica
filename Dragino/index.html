@@ -73,7 +73,7 @@
           }
           document.getElementById("ultima").textContent = ultima;
           document.getElementById("info").textContent =
-            `${serie.length} puntos de ${campo} (${datos.length} filas en el JSON)`;
+            `${serie.length} puntos de ${campo}`;
           botones.forEach(b => b.classList.toggle("active", b.dataset.c === campo));
 
           if (grafica) grafica.destroy();
