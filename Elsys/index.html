@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Elsys ERS CO2 LoRa</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f9; margin: 0; padding: 20px; }
+    button { margin: 5px 10px; border: 0; border-radius: 4px; padding: 8px 15px; font-weight: bold; color: #0066cc; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor: pointer; }
+    button.active { background: #0066cc; color: white; }
+    .container { background: white; padding: 20px; border-radius: 8px; max-width: 1200px; margin: 15px auto; }
+    .chart-wrapper { position: relative; height: 500px; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <button data-c="temperatura">Temperatura</button>
+    <button data-c="humedad">Humedad</button>
+    <button data-c="co2">CO2</button>
+  </div>
+  <div class="container">
+    <p>💡 Pasa el cursor para ver los valores. Usa la rueda o arrastra para hacer zoom.<br>
+    🔄 Actualización diaria (GitHub puede retrasarla).</p>
+    <p id="info"></p>
+    <div class="chart-wrapper"><canvas id="grafica"></canvas></div>
+    <button id="reset">Restablecer zoom</button>
+  </div>
+  <script>
+    const UBICACION = "Despacho D-0.E.3";   // cámbialo si está en otro sitio
+    const SENSOR = "Elsys ERS CO2 LoRa";
+    const INFO = {
+      temperatura: "Temperatura (ºC)",
+      humedad: "Humedad (%)",
+      co2: "CO2 (ppm)"
+    };
+    const botones = [...document.querySelectorAll(".nav button")];
+    const info = document.getElementById("info");
+    const fecha = d => new Date(d).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" });
+    let grafica;
+
+    fetch("datos.json", { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(datos => {
+        function pintar(campo) {
+          const serie = datos.filter(d => d[campo] != null);
+          info.textContent = "Última lectura: " + fecha(serie[serie.length - 1].fecha);
+          botones.forEach(b => b.classList.toggle("active", b.dataset.c === campo));
+          if (grafica) grafica.destroy();
+          grafica = new Chart(document.getElementById("grafica"), {
+            type: "line",
+            data: { datasets: [{
+              label: INFO[campo],
+              data: serie.map(d => ({ x: new Date(d.fecha).getTime(), y: d[campo] })),
+              borderColor: "crimson",
+              borderWidth: 1.5,
+              pointRadius: serie.length < 50 ? 3 : 0
+            }] },
+            options: {
+              maintainAspectRatio: false,
+              interaction: { mode: "nearest", axis: "x", intersect: false },
+              scales: {
+                x: { type: "time", time: { displayFormats: { hour: "dd MMM HH:mm", day: "dd MMM" } } },
+                y: { title: { display: true, text: INFO[campo] } }
+              },
+              plugins: {
+                title: { display: true, text: `${SENSOR} - ${UBICACION}` },
+                legend: { display: false },
+                zoom: {
+                  zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: "x" },
+                  pan: { enabled: true, mode: "x" }
+                }
+              }
+            }
+          });
