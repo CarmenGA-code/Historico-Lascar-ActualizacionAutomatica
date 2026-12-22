@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 ID = os.environ.get("SENSOR_ID", "urn:ngsi-ld:IndoorEnvironmentObserved:urn:ngsi:UCLM_Draginov1")
-ARCHIVO = os.environ.get("ARCHIVO", "dragino-despacho/datos.json")
+ARCHIVO = os.environ.get("ARCHIVO", "Dragino/datos.json")
 NOMBRES = {"temperature": "temperatura", "relativehumidity": "humedad", "co2": "co2"}
 limite = datetime.now(timezone.utc) - timedelta(days=7)
 cabeceras = {"Authorization": f"Bearer {os.environ['QINGPING_TOKEN']}"}
