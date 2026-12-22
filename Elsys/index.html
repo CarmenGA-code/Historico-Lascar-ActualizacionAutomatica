@@ -25,54 +25,65 @@
   <div class="container">
     <p>💡 Pasa el cursor para ver los valores. Usa la rueda o arrastra para hacer zoom.<br>
     🔄 Actualización diaria (GitHub puede retrasarla).</p>
-    <p id="info"></p>
+    <p id="info">Cargando datos...</p>
     <div class="chart-wrapper"><canvas id="grafica"></canvas></div>
     <button id="reset">Restablecer zoom</button>
   </div>
   <script>
-    const UBICACION = "Despacho D-0.E.3";   // cámbialo si está en otro sitio
+    const UBICACION = "Despacho D-0.E.3";
     const SENSOR = "Elsys ERS CO2 LoRa";
-    const INFO = {
-      temperatura: "Temperatura (ºC)",
-      humedad: "Humedad (%)",
-      co2: "CO2 (ppm)"
-    };
+    const INFO = { temperatura: "Temperatura (ºC)", humedad: "Humedad (%)", co2: "CO2 (ppm)" };
     const botones = [...document.querySelectorAll(".nav button")];
     const info = document.getElementById("info");
     const fecha = d => new Date(d).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" });
     let grafica;
 
+    function pintar(datos, campo) {
+      const serie = datos.filter(d => d[campo] != null);
+      info.textContent = "Última lectura: " + fecha(serie[serie.length - 1].fecha);
+      botones.forEach(b => b.classList.toggle("active", b.dataset.c === campo));
+      if (grafica) grafica.destroy();
+      grafica = new Chart(document.getElementById("grafica"), {
+        type: "line",
+        data: { datasets: [{
+          label: INFO[campo],
+          data: serie.map(d => ({ x: new Date(d.fecha).getTime(), y: d[campo] })),
+          borderColor: "crimson",
+          borderWidth: 1.5,
+          pointRadius: serie.length < 50 ? 3 : 0
+        }] },
+        options: {
+          maintainAspectRatio: false,
+          interaction: { mode: "nearest", axis: "x", intersect: false },
+          scales: {
+            x: { type: "time", time: { displayFormats: { hour: "dd MMM HH:mm", day: "dd MMM" } } },
+            y: { title: { display: true, text: INFO[campo] } }
+          },
+          plugins: {
+            title: { display: true, text: `${SENSOR} - ${UBICACION}` },
+            legend: { display: false },
+            zoom: {
+              zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: "x" },
+              pan: { enabled: true, mode: "x" }
+            }
+          }
+        }
+      });
+    }
+
     fetch("datos.json", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(datos => {
-        function pintar(campo) {
-          const serie = datos.filter(d => d[campo] != null);
-          info.textContent = "Última lectura: " + fecha(serie[serie.length - 1].fecha);
-          botones.forEach(b => b.classList.toggle("active", b.dataset.c === campo));
-          if (grafica) grafica.destroy();
-          grafica = new Chart(document.getElementById("grafica"), {
-            type: "line",
-            data: { datasets: [{
-              label: INFO[campo],
-              data: serie.map(d => ({ x: new Date(d.fecha).getTime(), y: d[campo] })),
-              borderColor: "crimson",
-              borderWidth: 1.5,
-              pointRadius: serie.length < 50 ? 3 : 0
-            }] },
-            options: {
-              maintainAspectRatio: false,
-              interaction: { mode: "nearest", axis: "x", intersect: false },
-              scales: {
-                x: { type: "time", time: { displayFormats: { hour: "dd MMM HH:mm", day: "dd MMM" } } },
-                y: { title: { display: true, text: INFO[campo] } }
-              },
-              plugins: {
-                title: { display: true, text: `${SENSOR} - ${UBICACION}` },
-                legend: { display: false },
-                zoom: {
-                  zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: "x" },
-                  pan: { enabled: true, mode: "x" }
-                }
-              }
-            }
-          });
+        botones.forEach(b => {
+          b.onclick = () => pintar(datos, b.dataset.c);
+          if (!datos.some(d => d[b.dataset.c] != null)) b.style.display = "none";
+        });
+        document.getElementById("reset").onclick = () => grafica && grafica.resetZoom();
+        const primero = botones.find(b => b.style.display !== "none");
+        if (!primero) throw new Error("No hay medidas");
+        pintar(datos, primero.dataset.c);
+      })
+      .catch(e => info.textContent = "Error: " + e.message);
+  </script>
+</body>
+</html>
