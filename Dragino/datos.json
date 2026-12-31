@@ -1,389 +1,5 @@
 [
   {
-    "fecha": "2026-12-23T06:16:46Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 15.1
-  },
-  {
-    "fecha": "2026-12-23T06:36:45Z",
-    "co2": 404,
-    "humedad": 47.6,
-    "temperatura": 15.16
-  },
-  {
-    "fecha": "2026-12-23T07:16:45Z",
-    "co2": 402,
-    "humedad": 46.5,
-    "temperatura": 15.69
-  },
-  {
-    "fecha": "2026-12-23T07:36:45Z",
-    "co2": 403,
-    "humedad": 45.8,
-    "temperatura": 16.02
-  },
-  {
-    "fecha": "2026-12-23T07:56:44Z",
-    "co2": 402,
-    "humedad": 45.1,
-    "temperatura": 16.35
-  },
-  {
-    "fecha": "2026-12-23T08:36:44Z",
-    "co2": 401,
-    "humedad": 43.9,
-    "temperatura": 16.96
-  },
-  {
-    "fecha": "2026-12-23T08:56:44Z",
-    "co2": 401,
-    "humedad": 43.6,
-    "temperatura": 17.2
-  },
-  {
-    "fecha": "2026-12-23T09:16:43Z",
-    "co2": 401,
-    "humedad": 43.3,
-    "temperatura": 17.41
-  },
-  {
-    "fecha": "2026-12-23T09:36:43Z",
-    "co2": 401,
-    "humedad": 43.1,
-    "temperatura": 17.63
-  },
-  {
-    "fecha": "2026-12-23T09:56:43Z",
-    "co2": 401,
-    "humedad": 42.9,
-    "temperatura": 17.8
-  },
-  {
-    "fecha": "2026-12-23T10:16:43Z",
-    "co2": 402,
-    "humedad": 42.7,
-    "temperatura": 17.99
-  },
-  {
-    "fecha": "2026-12-23T10:36:42Z",
-    "co2": 400,
-    "humedad": 42.5,
-    "temperatura": 18.12
-  },
-  {
-    "fecha": "2026-12-23T10:56:42Z",
-    "co2": 401,
-    "humedad": 42.4,
-    "temperatura": 18.25
-  },
-  {
-    "fecha": "2026-12-23T11:16:42Z",
-    "co2": 401,
-    "humedad": 42.3,
-    "temperatura": 18.39
-  },
-  {
-    "fecha": "2026-12-23T11:56:41Z",
-    "co2": 401,
-    "humedad": 42.2,
-    "temperatura": 18.6
-  },
-  {
-    "fecha": "2026-12-23T12:16:41Z",
-    "co2": 401,
-    "humedad": 42.2,
-    "temperatura": 18.6
-  },
-  {
-    "fecha": "2026-12-23T12:36:41Z",
-    "co2": 401,
-    "humedad": 42.7,
-    "temperatura": 18.39
-  },
-  {
-    "fecha": "2026-12-23T12:56:41Z",
-    "co2": 401,
-    "humedad": 43.3,
-    "temperatura": 18.08
-  },
-  {
-    "fecha": "2026-12-23T13:16:40Z",
-    "co2": 401,
-    "humedad": 43.9,
-    "temperatura": 17.82
-  },
-  {
-    "fecha": "2026-12-23T13:36:40Z",
-    "co2": 401,
-    "humedad": 44.1,
-    "temperatura": 17.52
-  },
-  {
-    "fecha": "2026-12-23T13:56:40Z",
-    "co2": 400,
-    "humedad": 44.7,
-    "temperatura": 17.28
-  },
-  {
-    "fecha": "2026-12-23T14:16:40Z",
-    "co2": 400,
-    "humedad": 45.2,
-    "temperatura": 17.03
-  },
-  {
-    "fecha": "2026-12-23T14:36:39Z",
-    "co2": 400,
-    "humedad": 45.6,
-    "temperatura": 16.86
-  },
-  {
-    "fecha": "2026-12-23T14:56:39Z",
-    "co2": 400,
-    "humedad": 46.0,
-    "temperatura": 16.7
-  },
-  {
-    "fecha": "2026-12-23T15:16:39Z",
-    "co2": 400,
-    "humedad": 46.1,
-    "temperatura": 16.6
-  },
-  {
-    "fecha": "2026-12-23T15:36:38Z",
-    "co2": 400,
-    "humedad": 46.0,
-    "temperatura": 16.53
-  },
-  {
-    "fecha": "2026-12-23T15:56:38Z",
-    "co2": 400,
-    "humedad": 46.1,
-    "temperatura": 16.44
-  },
-  {
-    "fecha": "2026-12-23T16:16:38Z",
-    "co2": 400,
-    "humedad": 46.1,
-    "temperatura": 16.41
-  },
-  {
-    "fecha": "2026-12-23T16:36:38Z",
-    "co2": 400,
-    "humedad": 46.3,
-    "temperatura": 16.32
-  },
-  {
-    "fecha": "2026-12-23T16:56:37Z",
-    "co2": 400,
-    "humedad": 46.4,
-    "temperatura": 16.28
-  },
-  {
-    "fecha": "2026-12-23T17:16:37Z",
-    "co2": 400,
-    "humedad": 46.6,
-    "temperatura": 16.21
-  },
-  {
-    "fecha": "2026-12-23T17:36:37Z",
-    "co2": 400,
-    "humedad": 46.8,
-    "temperatura": 16.16
-  },
-  {
-    "fecha": "2026-12-23T17:56:37Z",
-    "co2": 400,
-    "humedad": 46.8,
-    "temperatura": 16.08
-  },
-  {
-    "fecha": "2026-12-23T18:16:37Z",
-    "co2": 400,
-    "humedad": 46.8,
-    "temperatura": 16.07
-  },
-  {
-    "fecha": "2026-12-23T18:36:36Z",
-    "co2": 400,
-    "humedad": 46.9,
-    "temperatura": 16
-  },
-  {
-    "fecha": "2026-12-23T19:36:35Z",
-    "co2": 400,
-    "humedad": 47.1,
-    "temperatura": 15.84
-  },
-  {
-    "fecha": "2026-12-23T19:56:35Z",
-    "co2": 401,
-    "humedad": 47.2,
-    "temperatura": 15.77
-  },
-  {
-    "fecha": "2026-12-23T20:16:35Z",
-    "co2": 401,
-    "humedad": 47.1,
-    "temperatura": 15.74
-  },
-  {
-    "fecha": "2026-12-23T20:36:35Z",
-    "co2": 403,
-    "humedad": 47.2,
-    "temperatura": 15.66
-  },
-  {
-    "fecha": "2026-12-23T20:56:34Z",
-    "co2": 403,
-    "humedad": 47.2,
-    "temperatura": 15.61
-  },
-  {
-    "fecha": "2026-12-23T21:36:34Z",
-    "co2": 403,
-    "humedad": 47.2,
-    "temperatura": 15.48
-  },
-  {
-    "fecha": "2026-12-23T21:56:34Z",
-    "co2": 404,
-    "humedad": 47.2,
-    "temperatura": 15.43
-  },
-  {
-    "fecha": "2026-12-23T22:16:34Z",
-    "co2": 404,
-    "humedad": 47.2,
-    "temperatura": 15.37
-  },
-  {
-    "fecha": "2026-12-23T22:36:33Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 15.29
-  },
-  {
-    "fecha": "2026-12-23T22:56:33Z",
-    "co2": 404,
-    "humedad": 47.4,
-    "temperatura": 15.26
-  },
-  {
-    "fecha": "2026-12-23T23:16:33Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 15.16
-  },
-  {
-    "fecha": "2026-12-23T23:36:33Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 15.11
-  },
-  {
-    "fecha": "2026-12-23T23:56:32Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 15.04
-  },
-  {
-    "fecha": "2026-12-24T00:16:32Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 14.99
-  },
-  {
-    "fecha": "2026-12-24T00:36:32Z",
-    "co2": 404,
-    "humedad": 47.4,
-    "temperatura": 14.95
-  },
-  {
-    "fecha": "2026-12-24T00:56:31Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 14.87
-  },
-  {
-    "fecha": "2026-12-24T01:16:31Z",
-    "co2": 404,
-    "humedad": 47.2,
-    "temperatura": 14.81
-  },
-  {
-    "fecha": "2026-12-24T01:56:31Z",
-    "co2": 404,
-    "humedad": 47.2,
-    "temperatura": 14.68
-  },
-  {
-    "fecha": "2026-12-24T02:16:30Z",
-    "co2": 403,
-    "humedad": 47.2,
-    "temperatura": 14.62
-  },
-  {
-    "fecha": "2026-12-24T02:36:30Z",
-    "co2": 404,
-    "humedad": 47.2,
-    "temperatura": 14.56
-  },
-  {
-    "fecha": "2026-12-24T02:56:30Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 14.51
-  },
-  {
-    "fecha": "2026-12-24T03:16:30Z",
-    "co2": 404,
-    "humedad": 47.3,
-    "temperatura": 14.47
-  },
-  {
-    "fecha": "2026-12-24T03:36:30Z",
-    "co2": 404,
-    "humedad": 47.4,
-    "temperatura": 14.42
-  },
-  {
-    "fecha": "2026-12-24T03:56:29Z",
-    "co2": 404,
-    "humedad": 47.4,
-    "temperatura": 14.34
-  },
-  {
-    "fecha": "2026-12-24T04:16:29Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 14.29
-  },
-  {
-    "fecha": "2026-12-24T04:36:29Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 14.24
-  },
-  {
-    "fecha": "2026-12-24T04:56:28Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 14.19
-  },
-  {
-    "fecha": "2026-12-24T05:16:28Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 14.13
-  },
-  {
-    "fecha": "2026-12-24T05:36:28Z",
-    "co2": 404,
-    "humedad": 47.5,
-    "temperatura": 14.08
-  },
-  {
     "fecha": "2026-12-24T05:56:28Z",
     "co2": 404,
     "humedad": 47.6,
@@ -2782,5 +2398,395 @@
     "co2": 408,
     "humedad": 58.9,
     "temperatura": 11.34
+  },
+  {
+    "fecha": "2026-12-30T05:54:40Z",
+    "co2": 408,
+    "humedad": 58.8,
+    "temperatura": 11.29
+  },
+  {
+    "fecha": "2026-12-30T06:14:40Z",
+    "co2": 408,
+    "humedad": 58.7,
+    "temperatura": 11.28
+  },
+  {
+    "fecha": "2026-12-30T06:34:39Z",
+    "co2": 409,
+    "humedad": 58.6,
+    "temperatura": 11.25
+  },
+  {
+    "fecha": "2026-12-30T06:54:39Z",
+    "co2": 409,
+    "humedad": 58.5,
+    "temperatura": 11.24
+  },
+  {
+    "fecha": "2026-12-30T07:14:39Z",
+    "co2": 409,
+    "humedad": 58.4,
+    "temperatura": 11.19
+  },
+  {
+    "fecha": "2026-12-30T07:34:39Z",
+    "co2": 408,
+    "humedad": 58.4,
+    "temperatura": 11.18
+  },
+  {
+    "fecha": "2026-12-30T07:54:38Z",
+    "co2": 408,
+    "humedad": 58.4,
+    "temperatura": 11.16
+  },
+  {
+    "fecha": "2026-12-30T08:14:38Z",
+    "co2": 408,
+    "humedad": 58.3,
+    "temperatura": 11.13
+  },
+  {
+    "fecha": "2026-12-30T08:34:38Z",
+    "co2": 408,
+    "humedad": 58.3,
+    "temperatura": 11.09
+  },
+  {
+    "fecha": "2026-12-30T08:54:38Z",
+    "co2": 409,
+    "humedad": 58.2,
+    "temperatura": 11.1
+  },
+  {
+    "fecha": "2026-12-30T09:14:37Z",
+    "co2": 408,
+    "humedad": 58.2,
+    "temperatura": 11.07
+  },
+  {
+    "fecha": "2026-12-30T09:34:37Z",
+    "co2": 408,
+    "humedad": 58.2,
+    "temperatura": 11.06
+  },
+  {
+    "fecha": "2026-12-30T09:54:37Z",
+    "co2": 408,
+    "humedad": 58.3,
+    "temperatura": 11.07
+  },
+  {
+    "fecha": "2026-12-30T10:14:37Z",
+    "co2": 409,
+    "humedad": 58.4,
+    "temperatura": 11.04
+  },
+  {
+    "fecha": "2026-12-30T10:34:36Z",
+    "co2": 409,
+    "humedad": 58.5,
+    "temperatura": 11.07
+  },
+  {
+    "fecha": "2026-12-30T10:54:36Z",
+    "co2": 410,
+    "humedad": 58.6,
+    "temperatura": 11.1
+  },
+  {
+    "fecha": "2026-12-30T11:14:36Z",
+    "co2": 410,
+    "humedad": 58.9,
+    "temperatura": 11.1
+  },
+  {
+    "fecha": "2026-12-30T11:34:36Z",
+    "co2": 410,
+    "humedad": 59.1,
+    "temperatura": 11.11
+  },
+  {
+    "fecha": "2026-12-30T11:54:35Z",
+    "co2": 412,
+    "humedad": 59.2,
+    "temperatura": 11.15
+  },
+  {
+    "fecha": "2026-12-30T12:14:35Z",
+    "co2": 412,
+    "humedad": 59.2,
+    "temperatura": 11.18
+  },
+  {
+    "fecha": "2026-12-30T12:34:35Z",
+    "co2": 411,
+    "humedad": 59.3,
+    "temperatura": 11.2
+  },
+  {
+    "fecha": "2026-12-30T12:54:35Z",
+    "co2": 411,
+    "humedad": 59.3,
+    "temperatura": 11.25
+  },
+  {
+    "fecha": "2026-12-30T13:14:34Z",
+    "co2": 411,
+    "humedad": 59.4,
+    "temperatura": 11.31
+  },
+  {
+    "fecha": "2026-12-30T13:54:34Z",
+    "co2": 411,
+    "humedad": 59.2,
+    "temperatura": 11.35
+  },
+  {
+    "fecha": "2026-12-30T14:14:34Z",
+    "co2": 412,
+    "humedad": 59.2,
+    "temperatura": 11.4
+  },
+  {
+    "fecha": "2026-12-30T14:34:34Z",
+    "co2": 412,
+    "humedad": 59.1,
+    "temperatura": 11.45
+  },
+  {
+    "fecha": "2026-12-30T14:54:33Z",
+    "co2": 411,
+    "humedad": 59.0,
+    "temperatura": 11.45
+  },
+  {
+    "fecha": "2026-12-30T15:34:33Z",
+    "co2": 411,
+    "humedad": 59.0,
+    "temperatura": 11.52
+  },
+  {
+    "fecha": "2026-12-30T16:34:32Z",
+    "co2": 410,
+    "humedad": 58.6,
+    "temperatura": 11.61
+  },
+  {
+    "fecha": "2026-12-30T16:54:32Z",
+    "co2": 410,
+    "humedad": 58.4,
+    "temperatura": 11.64
+  },
+  {
+    "fecha": "2026-12-30T17:14:32Z",
+    "co2": 408,
+    "humedad": 58.4,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-30T17:54:31Z",
+    "co2": 407,
+    "humedad": 58.7,
+    "temperatura": 11.71
+  },
+  {
+    "fecha": "2026-12-30T18:14:31Z",
+    "co2": 406,
+    "humedad": 58.9,
+    "temperatura": 11.73
+  },
+  {
+    "fecha": "2026-12-30T18:34:31Z",
+    "co2": 405,
+    "humedad": 59.1,
+    "temperatura": 11.73
+  },
+  {
+    "fecha": "2026-12-30T18:54:30Z",
+    "co2": 405,
+    "humedad": 59.1,
+    "temperatura": 11.75
+  },
+  {
+    "fecha": "2026-12-30T19:14:30Z",
+    "co2": 406,
+    "humedad": 59.2,
+    "temperatura": 11.78
+  },
+  {
+    "fecha": "2026-12-30T19:34:30Z",
+    "co2": 405,
+    "humedad": 59.3,
+    "temperatura": 11.77
+  },
+  {
+    "fecha": "2026-12-30T19:54:30Z",
+    "co2": 405,
+    "humedad": 59.5,
+    "temperatura": 11.79
+  },
+  {
+    "fecha": "2026-12-30T20:14:29Z",
+    "co2": 405,
+    "humedad": 59.6,
+    "temperatura": 11.77
+  },
+  {
+    "fecha": "2026-12-30T20:34:29Z",
+    "co2": 405,
+    "humedad": 59.6,
+    "temperatura": 11.79
+  },
+  {
+    "fecha": "2026-12-30T20:54:29Z",
+    "co2": 403,
+    "humedad": 59.8,
+    "temperatura": 11.77
+  },
+  {
+    "fecha": "2026-12-30T21:14:29Z",
+    "co2": 403,
+    "humedad": 60.0,
+    "temperatura": 11.78
+  },
+  {
+    "fecha": "2026-12-30T21:34:28Z",
+    "co2": 403,
+    "humedad": 60.2,
+    "temperatura": 11.76
+  },
+  {
+    "fecha": "2026-12-30T21:54:28Z",
+    "co2": 403,
+    "humedad": 60.5,
+    "temperatura": 11.76
+  },
+  {
+    "fecha": "2026-12-30T22:14:28Z",
+    "co2": 403,
+    "humedad": 60.7,
+    "temperatura": 11.76
+  },
+  {
+    "fecha": "2026-12-30T22:34:28Z",
+    "co2": 403,
+    "humedad": 61.0,
+    "temperatura": 11.75
+  },
+  {
+    "fecha": "2026-12-30T23:14:27Z",
+    "co2": 402,
+    "humedad": 61.4,
+    "temperatura": 11.73
+  },
+  {
+    "fecha": "2026-12-30T23:34:27Z",
+    "co2": 402,
+    "humedad": 61.5,
+    "temperatura": 11.72
+  },
+  {
+    "fecha": "2026-12-30T23:54:26Z",
+    "co2": 402,
+    "humedad": 61.6,
+    "temperatura": 11.7
+  },
+  {
+    "fecha": "2026-12-31T00:14:26Z",
+    "co2": 401,
+    "humedad": 61.8,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-31T00:34:26Z",
+    "co2": 401,
+    "humedad": 61.9,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-31T00:54:26Z",
+    "co2": 401,
+    "humedad": 62.0,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-31T01:14:26Z",
+    "co2": 401,
+    "humedad": 62.1,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-31T01:34:25Z",
+    "co2": 401,
+    "humedad": 62.1,
+    "temperatura": 11.66
+  },
+  {
+    "fecha": "2026-12-31T01:54:25Z",
+    "co2": 401,
+    "humedad": 62.2,
+    "temperatura": 11.69
+  },
+  {
+    "fecha": "2026-12-31T02:14:25Z",
+    "co2": 401,
+    "humedad": 62.2,
+    "temperatura": 11.68
+  },
+  {
+    "fecha": "2026-12-31T02:34:24Z",
+    "co2": 401,
+    "humedad": 62.3,
+    "temperatura": 11.66
+  },
+  {
+    "fecha": "2026-12-31T03:14:24Z",
+    "co2": 401,
+    "humedad": 62.4,
+    "temperatura": 11.67
+  },
+  {
+    "fecha": "2026-12-31T03:34:24Z",
+    "co2": 401,
+    "humedad": 62.5,
+    "temperatura": 11.65
+  },
+  {
+    "fecha": "2026-12-31T03:54:23Z",
+    "co2": 401,
+    "humedad": 62.7,
+    "temperatura": 11.67
+  },
+  {
+    "fecha": "2026-12-31T04:14:23Z",
+    "co2": 401,
+    "humedad": 62.8,
+    "temperatura": 11.67
+  },
+  {
+    "fecha": "2026-12-31T04:34:23Z",
+    "co2": 401,
+    "humedad": 62.9,
+    "temperatura": 11.66
+  },
+  {
+    "fecha": "2026-12-31T04:54:23Z",
+    "co2": 401,
+    "humedad": 63.1,
+    "temperatura": 11.65
+  },
+  {
+    "fecha": "2026-12-31T05:14:22Z",
+    "co2": 401,
+    "humedad": 63.2,
+    "temperatura": 11.66
+  },
+  {
+    "fecha": "2026-12-31T05:34:22Z",
+    "co2": 401,
+    "humedad": 63.4,
+    "temperatura": 11.66
   }
 ]
